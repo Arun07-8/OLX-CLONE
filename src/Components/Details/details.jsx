@@ -1,4 +1,4 @@
-import Navbar from "../Navbar/Navbar"
+import Navbar from "../Navbar/navbar"
 import { useLocation } from "react-router-dom";
 import { useState } from "react";
 import  { itemsContext}  from '/PROJECTS/OLX-CLONE/src/Components/Context/items';

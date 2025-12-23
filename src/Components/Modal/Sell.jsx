@@ -5,7 +5,6 @@ import { toast, ToastContainer } from "react-toastify";
 import { userAuth } from "../Context/auth.jsx";
 import { addDoc,collection,serverTimestamp,} from "firebase/firestore";
 import { db, fetchFromFirestore, updateProduct } from "../Firebase/Firebase";
-
 import loading from "../../assets/loading.gif";
 import fileUpload from "../../assets/fileUpload.svg";
 import close from "../../assets/close.svg";
@@ -112,7 +111,7 @@ if (setItems) {
       imageUrl,
       userId: auth.user.uid,
       userName: auth.user.displayName || "Anonymous",
-      createdAt: new Date(), // local fallback
+      createdAt: new Date(), 
     },
     ...(prev || []),
   ]);
@@ -137,7 +136,6 @@ if (setItems) {
           updatedData.imageUrl = imageUrl;
         }
 
-        // if image removed
         if (!previewImage && !image) {
           updatedData.imageUrl = "";
         }
@@ -181,7 +179,6 @@ setItems(prev =>
         className="bg-black"
       >
         <ModalBody className="p-0 bg-white rounded-lg relative">
-          {/* Close */}
           <img
             src={close}
             alt="close"
@@ -207,7 +204,7 @@ setItems(prev =>
                 onChange={(e) => setDescription(e.target.value)}
               />
 
-              {/* IMAGE */}
+
               {previewImage ? (
                 <div className="relative h-36 w-full border-2 border-black rounded-md overflow-hidden">
                   <img

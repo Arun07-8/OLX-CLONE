@@ -28,6 +28,8 @@ const handleEdit = (product) => {
   setEditProduct(product);   
   toggleSellModal();         
 };
+
+
 const handleDeleteitem = (productId) => {
   toast(
     ({ closeToast }) => (
@@ -39,7 +41,7 @@ const handleDeleteitem = (productId) => {
         <div className="flex justify-end gap-2">
           <button
             onClick={() => {
-              handleDelete(productId, setItems); // ✅ delete only here
+              handleDelete(productId, setItems); 
               closeToast();
             }}
             className="bg-red-600 text-white px-3 py-1 rounded"
@@ -66,7 +68,6 @@ const handleDeleteitem = (productId) => {
 
 
 };
-
 
 // useEffect(() => {
 //   if (!auth.user) {

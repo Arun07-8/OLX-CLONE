@@ -1,5 +1,6 @@
 import React from 'react'
 import './navbar.css'
+import { useLocation } from "react-router-dom";
 import logo from '../../assets/olx_logo_2025.svg'
 import search from '../../assets/search1.svg'
 import arrow from '../../assets/arrow-down.svg'
@@ -13,8 +14,12 @@ import chat from "../../assets/text-bubble.png"
 import notification from  "../../assets/3119338.png"
 import { Link } from "react-router-dom";
 
+
 const Navbar = ({ toggleModal, toggleModalSell }) => {
  const [user, loading] = useAuthState(auth)
+  const location = useLocation();
+
+  const hideSellButton = location.pathname === "/my-products";
 
   return (
     <div>
@@ -103,7 +108,7 @@ const Navbar = ({ toggleModal, toggleModalSell }) => {
             </p>
           ) : (
             <div className="relative group -translate-x-2 mr-6">
-              {/* Hover area */}
+ 
               <div className="flex items-center gap-2 py-2 cursor-pointer">
                 <img
                   src={avatar}
@@ -125,7 +130,6 @@ const Navbar = ({ toggleModal, toggleModalSell }) => {
                 />
               </div>
 
-              {/* Logout dropdown */}
               <div
                 className="absolute top-full right-0
                            opacity-0 invisible
@@ -158,13 +162,14 @@ const Navbar = ({ toggleModal, toggleModalSell }) => {
               </div>
             </div>
           )}
-
+      {!hideSellButton&&
           <img
             src={sell_btn}
             onClick={user ? toggleModalSell : toggleModal}
             className="w-24 shadow-xl rounded-full cursor-pointer"
             alt=""
           />
+      }
         </div>
       </nav>
 
